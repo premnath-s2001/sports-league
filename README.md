@@ -2,6 +2,8 @@
 
 React + TypeScript + Vite SPA for browsing leagues from TheSportsDB. Search and filter leagues by sport, then select a league to view its season badge.
 
+**Live demo:** https://sports-league-silk.vercel.app/
+
 ## Run
 
 ```bash
