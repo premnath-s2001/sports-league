@@ -12,8 +12,7 @@ function BadgePanelComponent({ leagueId, leagueName }: BadgePanelProps) {
   if (!leagueId) {
     return (
       <aside className="badge-panel">
-        <h2 className="badge-panel__title">Season Badge</h2>
-        <p className="badge-panel__placeholder">
+        <p className="badge-panel__placeholder badge-panel__placeholder--flush">
           Select a league to view its season badge.
         </p>
       </aside>
@@ -22,7 +21,6 @@ function BadgePanelComponent({ leagueId, leagueName }: BadgePanelProps) {
 
   return (
     <aside className="badge-panel">
-      <h2 className="badge-panel__title">Season Badge</h2>
       {leagueName ? (
         <p className="badge-panel__league-name">{leagueName}</p>
       ) : null}
@@ -60,7 +58,7 @@ function BadgePanelComponent({ leagueId, leagueName }: BadgePanelProps) {
               {season.strDescriptionEN}
             </p>
           ) : (
-            <p className="badge-panel__placeholder">
+            <p className="badge-panel__placeholder badge-panel__placeholder--flush">
               No description available.
             </p>
           )}

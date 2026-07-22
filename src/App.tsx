@@ -31,13 +31,13 @@ function App() {
   return (
     <div className="app">
       <header className="app-header">
-        <div>
-          <p className="app-eyebrow">Sporty</p>
-          <h1 className="app-title">Sports Leagues Explorer</h1>
-          <p className="app-subtitle">
-            Browse leagues, filter by sport, and inspect season badges.
-          </p>
-        </div>
+        <h1 className="app-brand">
+          <span className="app-brand__name">Sporty</span>
+          <span className="app-brand__divider" aria-hidden="true">
+            |
+          </span>
+          <span className="app-brand__desc">Sports Leagues Explorer</span>
+        </h1>
       </header>
 
       <section className="filters" aria-label="League filters">
@@ -71,7 +71,7 @@ function App() {
       {!isLoading && !isError && leagues.length > 0 ? (
         <div className="content-layout">
           <main className="content-main">
-            <div className="results-meta">
+            <div className="section-label">
               Showing {filteredLeagues.length} of {leagues.length} leagues
             </div>
             <LeagueList
@@ -80,10 +80,13 @@ function App() {
               onSelectLeague={setSelectedLeagueId}
             />
           </main>
-          <BadgePanel
-            leagueId={selectedLeagueId}
-            leagueName={selectedLeague?.strLeague ?? null}
-          />
+          <div className="badge-column">
+            <h2 className="section-label">Season Badge</h2>
+            <BadgePanel
+              leagueId={selectedLeagueId}
+              leagueName={selectedLeague?.strLeague ?? null}
+            />
+          </div>
         </div>
       ) : null}
     </div>
