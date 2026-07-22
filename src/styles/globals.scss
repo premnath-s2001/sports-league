@@ -1,0 +1,103 @@
+:root {
+  --color-text: #0f172a;
+  --color-text-muted: #64748b;
+  --color-text-subtle: #475569;
+  --color-text-body: #334155;
+  --color-accent: #2563eb;
+  --color-accent-soft: #93c5fd;
+  --color-accent-ring: rgba(37, 99, 235, 0.15);
+  --color-accent-ring-strong: rgba(37, 99, 235, 0.18);
+  --color-surface: #ffffff;
+  --color-surface-muted: #f8fafc;
+  --color-border: #e2e8f0;
+  --color-border-strong: #cbd5e1;
+  --color-error: #b91c1c;
+  --color-error-bg: #fef2f2;
+  --color-bg-start: #f8fafc;
+  --color-bg-end: #eef2ff;
+
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-lg: 16px;
+  --space-xl: 20px;
+  --space-2xl: 24px;
+  --space-3xl: 32px;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-full: 999px;
+
+  --shadow-card: 0 8px 20px rgba(15, 23, 42, 0.06);
+  --shadow-panel: 0 10px 24px rgba(15, 23, 42, 0.05);
+  --focus-ring: 0 0 0 3px var(--color-accent-ring);
+
+  --font-sans: "Segoe UI", system-ui, -apple-system, sans-serif;
+  --content-max-width: 1120px;
+  --badge-panel-width: 280px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--color-text);
+  background:
+    radial-gradient(
+      circle at top left,
+      rgba(37, 99, 235, 0.08),
+      transparent 28%
+    ),
+    linear-gradient(180deg, var(--color-bg-start) 0%, var(--color-bg-end) 100%);
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+.status-message {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 32px 16px;
+  color: var(--color-text-subtle);
+}
+
+.error-message {
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  background: var(--color-error-bg);
+  color: var(--color-error);
+}
+
+.spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--color-border-strong);
+  border-top-color: var(--color-accent);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
